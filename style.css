@@ -1,0 +1,248 @@
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(to bottom,rgb(80, 205, 255), rgb(26, 231, 204));
+    font-family: 'Courier New',monospace;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    height:fit-content;
+    padding-bottom: 50px;
+}
+
+.game-container{
+    background: white;
+    border:3p solid black;
+    border-radius: 11px;
+    padding: 10px;
+    box-shadow: 0 4px 8px black;
+}
+
+.ui{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 800px;
+
+}
+
+#game-area{
+    position: relative;
+    width:800px;
+    height: 400px;
+    background:linear-gradient(to top,rgb(23, 238, 23) 20%,rgb(23, 238, 23) 1%,hsl(229, 81%, 55%)20%);
+    border: 2px solid rgb(65, 65, 65);
+    overflow:hidden;
+
+}
+
+#kario{
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url(kario.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    z-index: 150;
+}
+
+#kario.big{
+    width: 40px;
+    height:40px;
+    background-image: url(kario.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+
+}
+.platform{
+    position: absolute;
+    background-image: url(p1.png);
+    background-repeat: repeat;
+    background-size: auto;
+    image-rendering: pixelated;
+}
+
+.platform.ground{
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url(p1.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.platform.floating{
+    width: 20px;
+    height: 20px;
+    background-image: url(p1.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.platform.blue{
+    width: 20px;
+    height: 20px;
+    background-image: url(p1.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+
+}
+
+.enemy{
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url(mushroom.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    z-index: 300;
+}
+
+
+.enemy.brown{
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url(mushroom.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    z-index: 300;
+}
+
+.enemy.purpule{
+    width: 20px;
+    height: 20px;
+    background-image:url(mushroom.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+.coin{
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: url(coin.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    animation: coinSpin 1s linear infinite;
+
+}
+
+@keyframes coinSpin{
+    0%{
+        transform: rotateY(0deg);
+    }
+    100%{
+        transform: rotateY(360deg);
+    }
+}
+
+
+.surprise-block{
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-image: url(supblock.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+
+}
+
+.surprise-block.hit{
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-image: none;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.pipe{
+    position: absolute;
+    width: 50px;
+    height: 50px;
+}
+
+
+.pipe-top{
+    position: absolute;
+    top:0;
+    left:0;
+    width: 40px;
+    height: 40px;
+    background-image: url(Pip.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    
+
+}
+
+.pipe-top-right{
+    position: absolute;
+    top:0;
+    right:0;
+    width: 20px;
+    height: 20px;
+    background-image: url(Pip.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+
+}
+
+.pipe-bottom{
+    position: absolute;
+    bottom:0;
+    left:0;
+    width: 20px;
+    height: 20px;
+    background-image: url(Pip.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+
+}
+
+.pipe-bottom-right{
+    position: absolute;
+    bottom:0;
+    right:0;
+    width: 20px;
+    height: 20px;
+    background-image: url(Pip.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+
+}
+
+.controls{
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#game-over{
+    position: absolute;
+    top:50%;
+    border: 3px solid white;
+    background: rgba(0, 0, 0, 0.733);
+    color: white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    z-index: 1000;
+    display: none;
+}
+
+#restart-button{
+    background-color: rgb(253, 0, 0);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    margin:10px;
+}
+
+#restart-button:hover{
+    background-color: rgb(73, 228, 25);
+}
